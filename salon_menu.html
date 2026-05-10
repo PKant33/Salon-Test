@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière Studio — Services Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --gold: #b8922a;
+    --gold-light: #d4aa4e;
+    --charcoal: #1c1a18;
+    --mid: #5a5550;
+    --rule: #d6c9b0;
+  }
+
+  body {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- decorative grain overlay ---- */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: .4;
+  }
+
+  .page {
+    position: relative; z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  /* ---- header ---- */
+  header {
+    text-align: center;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 56px;
+    animation: fadeUp .9s ease both;
+  }
+
+  .wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.8rem, 8vw, 4.4rem);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--charcoal);
+  }
+
+  .wordmark span {
+    color: var(--gold);
+  }
+
+  .tagline {
+    margin-top: 10px;
+    font-size: .7rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .deco-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px auto 0;
+    width: fit-content;
+  }
+
+  .deco-rule::before,
+  .deco-rule::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: .6;
+  }
+
+  .deco-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    opacity: .8;
+  }
+
+  /* ---- sections ---- */
+  .section {
+    margin-bottom: 52px;
+    animation: fadeUp .8s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: .1s; }
+  .section:nth-child(3) { animation-delay: .2s; }
+  .section:nth-child(4) { animation-delay: .3s; }
+  .section:nth-child(5) { animation-delay: .4s; }
+  .section:nth-child(6) { animation-delay: .5s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-icon {
+    font-size: 1.1rem;
+    opacity: .7;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--rule), transparent);
+  }
+
+  /* ---- service rows ---- */
+  .service {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule);
+    transition: background .2s;
+  }
+
+  .service:last-child { border-bottom: none; }
+
+  .service:hover {
+    background: rgba(184,146,42,.04);
+    padding-left: 6px;
+    padding-right: 6px;
+    margin: 0 -6px;
+  }
+
+  .service-name {
+    font-size: .92rem;
+    font-weight: 400;
+    letter-spacing: .03em;
+    color: var(--charcoal);
+  }
+
+  .service-note {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .82rem;
+    color: var(--mid);
+    margin-top: 2px;
+    font-weight: 300;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .service-price .from {
+    font-family: 'Jost', sans-serif;
+    font-size: .65rem;
+    font-weight: 300;
+    letter-spacing: .05em;
+    color: var(--mid);
+    margin-right: 2px;
+  }
+
+  /* ---- add-on badge ---- */
+  .badge {
+    display: inline-block;
+    font-size: .58rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid var(--gold-light);
+    color: var(--gold);
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+    opacity: .85;
+  }
+
+  /* ---- footer note ---- */
+  .footer-note {
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    animation: fadeUp .8s ease .6s both;
+  }
+
+  .footer-note p {
+    font-size: .75rem;
+    letter-spacing: .06em;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+
+  .footer-note .studio-address {
+    margin-top: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .9rem;
+    color: var(--mid);
+  }
+
+  /* ---- animations ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 520px) {
+    .page { padding: 36px 20px 60px; }
+    .wordmark { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="wordmark">Lumi<span>è</span>re</div>
+    <div class="tagline">Hair &amp; Beauty Studio</div>
+    <div class="deco-rule"><div class="deco-diamond"></div></div>
+  </header>
+
+  <!-- CUTS & STYLING -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">✂</span>
+      <span class="section-title">Cuts &amp; Styling</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="service">
+      <div>
+        <div class="service-name">Women's Cut &amp; Blowout</div>
+        <span class="service-note">Includes consultation, shampoo &amp; style</span>
+      </div>
+      <div class="service-price"><span class="from">from </span>$75</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Men's Precision Cut</div>
+        <span class="service-note">Scissor or clipper finish with hot towel</span>
+      </div>
+      <div class="service-price">$45</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Children's Cut</div>
+        <span class="service-note">12 &amp; under</span>
+      </div>
+      <div class="service-price">$35</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Blowout &amp; Style</div>
+        <span class="service-note">Without cut — straight, wavy, or voluminous</span>
+      </div>
+      <div class="service-price">$55</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Bridal Updo <span class="badge">Special Event</span></div>
+        <span class="service-note">Trial recommended; travel available</span>
+      </div>
+      <div class="service-price"><span class="from">from </span>$120</div>
+    </div>
+  </div>
+
+  <!-- COLOR -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">◈</span>
+      <span class="section-title">Color</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="service">
+      <div>
+        <div class="service-name">Single Process Color</div>
+        <span class="service-note">Root-to-tip or root retouch</span>
+      </div>
+      <div class="service-price"><span class="from">from </span>$85</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Full Highlight</div>
+        <span class="service-note">Foil or balayage, includes toner</span>
+      </div>
+      <div class="service-price"><span class="from">from </span>$145</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Partial Highlight</div>
+        <span class="service-note">Face-framing or top section</span>
+      </div>
+      <div class="service-price"><span class="from">from </span>$100</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Balayage &amp; Toner</div>
+        <span class="service-note">Hand-painted, natural grow-out</span>
+      </div>
+      <div class="service-price"><span class="from">from </span>$165</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Gloss &amp; Toner</div>
+        <span class="service-note">Refreshes tone and adds mirror shine</span>
+      </div>
+      <div class="service-price">$55</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Color Correction <span class="badge">Consultation Req.</span></div>
+        <span class="service-note">Quoted individually after assessment</span>
+      </div>
+      <div class="service-price">—</div>
+    </div>
+  </div>
+
+  <!-- TREATMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⬡</span>
+      <span class="section-title">Treatments</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="service">
+      <div>
+        <div class="service-name">Keratin Smoothing Treatment</div>
+        <span class="service-note">Frizz control, 3–5 month results</span>
+      </div>
+      <div class="service-price"><span class="from">from </span>$250</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Deep Conditioning Masque</div>
+        <span class="service-note">Protein or moisture; steam-activated</span>
+      </div>
+      <div class="service-price">$40</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Scalp Therapy</div>
+        <span class="service-note">Detox scrub, massage &amp; serum</span>
+      </div>
+      <div class="service-price">$55</div>
+    </div>
+    <div class="service">
+      <div>
+        <div class="service-name">Olaplex Bond Repair <span class="badge">Add-on</span></div>
+        <span class="service-note">Steps 1 &amp; 2 — added to any color service</span>
+      </div>
+      <div class="service-price">$35</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <p>
+      Prices are starting rates and may vary based on hair length, density, and service complexity.<br>
+      A 24-hour cancellation notice is appreciated. Gratuity not included.
+    </p>
+    <p class="studio-address">
+      123 Elmwood Avenue, Suite 4 &nbsp;·&nbsp; (555) 210-4800 &nbsp;·&nbsp; lumierestudio.com
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
